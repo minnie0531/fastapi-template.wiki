@@ -1,7 +1,7 @@
 ## Environment Settings
 * [virtual enviroment](https://github.com/minnie0531/fastapi-template/wiki/Virtual-Enviroment)
 * Modularization
-* Formatter and Linter
+* [ Code maturity](https://github.com/minnie0531/fastapi-template/wiki/Code-maturity)
 * Logging
 * Read Configuration
 
