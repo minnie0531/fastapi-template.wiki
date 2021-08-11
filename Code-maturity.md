@@ -1,9 +1,33 @@
-### 사용이유
-여러 사람이 함께 개발하는 프로젝트의 경우 개발에 대한 기준이 없을 경우 다른 형식으로 개발될 가능성이 큽니다.
-이럴 경우 코드에 대한 가독성도 떨어지고 이렇게 되면 디버깅이 어려워 지기도 합니다.
-또한 본인이 작성한 코드에 에러가 있을 경우 쉽게 발견하기 어려워 지기도 합니다.
-python의 경우 PEP8을 이용하여 공식적인 format을 제안하고 있고, 사용자들은 이 기준을 기반으로 회사나 그룹에 맞게 
-formatter를 작성하여 표준화를 진행합니다. 
+개발자와 개발 프로젝트가 많아 짐에 따라 표준화가 중요해 집니다. 
+그 중에서 여기서 다뤄볼 내용은 코드에 대한 것으로 어떻게 코드의 성숙도를 올리고, 유지보수와 디버깅이 쉬워질 수 있는지에 대해 이야기 하려 합니다.
+코드에 대한 분석은 정적 분석과 동적 분석으로 나눌 수 있으며, 정적 분석으로 formatter와 linter를, 동적 분석으로 code coverage에 대해 다루도록 하겠습니다.
+
+**formatter and linter**
+
+여러 사람이 협업하여 프로젝트를 진행하는 경우 코드스타일에 대한 정의가 없다면 개인 마다 다른 형식으로 개발될 가능성이 큽니다.
+누군가는 if 다음 {} 의 위치를 바로 쓰는 것을 선호하고 어떤 사람은 다음 라인에 위치하는 것을 선호 합니다. 함수 정의 한 다음
+다른 함수의 정의가 올 때 blank line에 얼만큼 사용할지 등 다양한 선호가 있을 것이고 이는 고스란히 코드에 반영되게 될 것입니다.
+다양한 코드 스타일은 프로젝트에 대한 유지보수를 어렵게 만듭니다. 다시 말하면 코드에 대한 가독성이 떨어지고 그 결과 에러를 발견하는 것이
+쉽지 않아 디버깅이 어려워 질 것입니다. 모두가 동일한 코드 스타일을 사용하게 된다면 위의 단점이 보완 될 것입니다.
+그래서 우리는 formatter를 이용하여 코드 스타일을 정의 합니다. 그리고 linter를 이용하여 code format에 대한 violation을 바로 잡을 수 있습니다.
+
+* PEP8
+
+pep8은 python 공식 스타일 가이드 입니다. 아래와 같이 코드 스타일에 대해 정의가 되어 있습니다.
+
+```
+Spaces are the preferred indentation method.
+Use 4 spaces per indentation level.
+Limit all lines to a maximum of 79 characters.
+Separate top-level function and class definitions with two blank lines.
+Method definitions inside a class are surrounded by a single blank line.
+Imports should be grouped in the following order:
+  - Standard library imports.
+  - Related third party imports.
+  - Local application/library specific imports.
+  - A blank line between each group of imports.
+
+```
 
 # PEP8 적용하기
 
