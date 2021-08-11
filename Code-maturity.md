@@ -30,11 +30,42 @@ Imports should be grouped in the following order:
 ```
 
 # PEP8 적용하기
+linter와 formatter의 종류는 매우 다양해서 개발그룹에서 선택적으로 적용 가능 합니다.
 
-linter와 formatter의 종류는 다양함으로 선택하여 적용. 여기에서는  flake8(linter)과  black(formatter)사용.
+간단하게  linter와 formatter의 종류에 대해 살펴 보도록 하겠습니다.
 
-linter가 formatter를 포함하고 있지만 이는 표준 PEP8에 대한 내용임으로 회사나 부서에서 조금 더 변형을 하고 싶으면 formatter 를 사용해야 함.
+* pycodestyle
+Pycodestyle 은 공식 linter로 PEP8의 스타일 컨벤션을 기반으로 python 코드를 체크하빈다.
+pylint
+Pylint is a python linter which checks the source code and also acts as a bug and quality checker. It has more verification checks and options than just PEP8(Python style guide).
 
+This is the most commonly used tool for linting in python.
+
+It includes the following features:
+Checking the length of each line
+Checking if variable names are well-formed according to the project’s coding standard
+Checking if declared interfaces are truly implemented.
+
+pyflakes
+pyflakes is a verification tool(linter) which checks for Python files for errors. Pyflakes doesn’t verify the style at all but it verifies only logistic errors like the syntax tree of each file individually.
+
+
+flake8
+Flake8 is just a wrapper around pyflakes, pycodestyle and McCabe script (circular complexity checker) (which is used to detect complex-code).black
+
+black is a python code auto-formatter. Black reformats entire files in place and also formats the strings to have double-qoutes.
+
+Black is not configurable(except for line-length).
+
+autopep8
+autopep8 automatically formats Python code to the PEP8 style. It fixes most of the formatting issues that are reported by pycodestyle.
+
+yapf
+Yet another Python formatter is another auto-formatter which is maintained by google. yapf is highly configurable and it has different base configurations, like pep8, Google and Facebook.
+
+
+
+If we like Pyflakes but also want stylistic checks, we can use flake8, which combines Pyflakes with style checks against PEP 8
 ## IDE에서  lint 적용하기
 
 vscode  [https://code.visualstudio.com/docs/python/linting](https://code.visualstudio.com/docs/python/linting)
