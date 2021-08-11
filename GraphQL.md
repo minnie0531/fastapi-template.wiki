@@ -90,7 +90,7 @@ class Query(graphene.ObjectType):
 
 아래와 같이 graphQL을 요청 하면 "user" interface를 이용하여 user table의 email과 join된 item 테이블의 architeture항목만 가져옴.( 😮)
 
-```json
+```
 query {
   user(name:"MinHeeKim") {
     edges {
