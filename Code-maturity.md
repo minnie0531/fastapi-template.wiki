@@ -155,3 +155,11 @@ TOTAL                       28      8    71%
 HTML report
 
 `coverage html`
+
+coverage result in index.html
+
+<img src="https://github.com/minnie0531/fastapi-template/blob/master/tmp/coverage_result.png" width="600" height="250" />
+
+main.html coverage
+
+<img src="https://github.com/minnie0531/fastapi-template/blob/master/tmp/coverage_result_file.png" width="700" height="700" />
