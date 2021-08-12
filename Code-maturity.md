@@ -125,7 +125,9 @@ flake8...................................................................Passed
 [https://pep8.readthedocs.io/en/latest/intro.html](https://pep8.readthedocs.io/en/latest/intro.html)
 
 ## Code coverage
-TDD에 있어서 
+코드의 Quality를 높이는 방법중 하나는 테스트의 작성입니다. Code coverage는 얼마나 테스트가 잘되어 있는지를 알아 보는 지표로,
+coverage가 높을 수록 프로그램이 동작할 때 오류를 줄일 수 있습니다. 시스템이 복잡할 수록, 많은 개발자가 개발에 참여할 수록 
+테스트와 테스트 coverage check는 개발에 반드시 필요한 요소 입니다.
 
 설치
 
@@ -153,4 +155,3 @@ TOTAL                       28      8    71%
 HTML report
 
 `coverage html`
-
