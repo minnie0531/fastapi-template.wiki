@@ -128,14 +128,20 @@ flake8...................................................................Passed
 TDD에 있어서 
 
 설치
+
 `pip install coverage`
+
 run
+
 `coverage run --omit "venv/*" test_file_path`
+
 report
+
 `coverage report`
 
+
 ```
-coverage reportName                     Stmts   Miss  Cover
+coverage reportName       Stmts   Miss  Cover
 --------------------------------------------
 app/main.py                  8      1    88%
 app/routers/query.py         5      1    80%
@@ -143,3 +149,8 @@ test/test_endpoints.py      15      6    60%
 --------------------------------------------
 TOTAL                       28      8    71%
 ```
+
+HTML report
+
+`coverage html`
+
