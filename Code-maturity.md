@@ -101,7 +101,7 @@ Configuration for flake8
     select = B,C,E,F,W,T4,B9
 # select
 # C90 : All C90 class violations are reported when the user specifies  
-# E :** ll E class violations are “errors” reported by pycodestyle
+# E : ll E class violations are “errors” reported by pycodestyle
 # F : All F class violations are reported by pyflakes
 # W : All W class violations are “warnings” reported by pycodestyle
 ```
