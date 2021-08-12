@@ -9,7 +9,7 @@
 다른 함수의 정의가 올 때 blank line에 얼만큼 사용할지 등 다양한 선호가 있을 것이고 이는 고스란히 코드에 반영되게 될 것입니다.
 다양한 코드 스타일은 프로젝트에 대한 유지보수를 어렵게 만듭니다. 다시 말하면 코드에 대한 가독성이 떨어지고 그 결과 에러를 발견하는 것이
 쉽지 않아 디버깅이 어려워 질 것입니다. 모두가 동일한 코드 스타일을 사용하게 된다면 위의 단점이 보완 될 것입니다.
-그래서 우리는 formatter를 이용하여 코드 스타일을 정의 합니다. 그리고 linter를 이용하여 code format에 대한 violation을 바로 잡을 수 있습니다.
+그래서 우리는 formatter와 linter를 이용하여 code format에 대한 violation을 체크하고 바로 잡을 수 있습니다.
 
 * PEP8
 
@@ -32,40 +32,42 @@ Imports should be grouped in the following order:
 # PEP8 적용하기
 linter와 formatter의 종류는 매우 다양해서 개발그룹에서 선택적으로 적용 가능 합니다.
 
-간단하게  linter와 formatter의 종류에 대해 살펴 보도록 하겠습니다.
+먼저 linter와 formatter의 종류에 대해 살펴 보도록 하겠습니다.
+
 
 * pycodestyle
-Pycodestyle 은 공식 linter로 PEP8의 스타일 컨벤션을 기반으로 python 코드를 체크하빈다.
-pylint
-Pylint is a python linter which checks the source code and also acts as a bug and quality checker. It has more verification checks and options than just PEP8(Python style guide).
 
-This is the most commonly used tool for linting in python.
+   Pycodestyle은 공식 linter로 PEP8의 스타일 컨벤션을 기반으로 python 코드를 체크합니다.
 
-It includes the following features:
-Checking the length of each line
-Checking if variable names are well-formed according to the project’s coding standard
-Checking if declared interfaces are truly implemented.
+* pylint
 
-pyflakes
-pyflakes is a verification tool(linter) which checks for Python files for errors. Pyflakes doesn’t verify the style at all but it verifies only logistic errors like the syntax tree of each file individually.
+    pylint는 python linter중 하나로 소스코드 체크 및 버그, qulaity 체크를 합니다. 단순히 PEP8을 사용하는 것 보다 많은 verificiation checks와 옵션을 갖고 있습니다.
+    예를 들어 각 라인의 길이를 체크 한다거나 변수 명이 프로젝트의 기준에 맞게 적용 되어 있는지 선언된 인터페이스가 정말로 구현 되어 있는 지 등 PEP8에 없는 추가적인 내용도 갖고 있습니다. 가장 많이 사용하는 linter로 VSCode의 기본 linter입니다.
 
+* pyflakes
 
-flake8
-Flake8 is just a wrapper around pyflakes, pycodestyle and McCabe script (circular complexity checker) (which is used to detect complex-code).black
+     pyflakes는 앞의 다른 linter 다르게 스타일에 대한 체크가 아니라 프로젝트의 각 파일에서 발생될 수 있는 logistic erorrs , syntax eorror 등을 확인합니다.
 
-black is a python code auto-formatter. Black reformats entire files in place and also formats the strings to have double-qoutes.
+* flake8
 
-Black is not configurable(except for line-length).
-
-autopep8
-autopep8 automatically formats Python code to the PEP8 style. It fixes most of the formatting issues that are reported by pycodestyle.
-
-yapf
-Yet another Python formatter is another auto-formatter which is maintained by google. yapf is highly configurable and it has different base configurations, like pep8, Google and Facebook.
+    flake8은 pyflakes, pycodlestyle 과 Mccabe script 를 감싸고 있는 wrapper 입니다. McCabe script의 는 코드의 복잡성을 줄이기 위해 사용됩니다.
 
 
+* black
 
-If we like Pyflakes but also want stylistic checks, we can use flake8, which combines Pyflakes with style checks against PEP 8
+    black은 python code auto-formatter로 전체 파일에 대해 reformatting해주고 string의 경우 " 을갖고도록 만듭니다. black은 python 공식 community에서 사용하는 것이며 line-length를 제외하고 format에 대한 추가적인 configuration은 할 수 없습니다.
+
+* autopep8
+
+    autopep8은 자동으로 python code를 style로 reformatting 해 줍니다. autopep8은  pycodesstyle 에서 리포트 되는 대부분의 이슈를 바로 고칩니다.
+
+* yapf
+
+    yapf은 python formatter중 하나로 google에서 사용하고 유지보수 합니다. configuration이 자유로운 것이 특징입니다.
+
+
+**여기에서는 다양하게 linter를 적용할 수 있는 flake8과 우리의 configuration이 추가적으로 들어가지 않아도 되는 black을 사용해 보도록 하겠습니다.**
+
 ## IDE에서  lint 적용하기
 
 vscode  [https://code.visualstudio.com/docs/python/linting](https://code.visualstudio.com/docs/python/linting)
@@ -73,25 +75,22 @@ vscode  [https://code.visualstudio.com/docs/python/linting](https://code.visuals
 - command palette 에서 `python: select lint`를 입력하여 flake8 선택
 - command palette 에서 `python: run linting`을 통하여 lint 활성화
 
-pycharm [https://medium.com/daehyun-baek/python-코드-스타일-툴-pycharm-환경-flake8-black-4adba134696a](https://medium.com/daehyun-baek/python-%EC%BD%94%EB%93%9C-%EC%8A%A4%ED%83%80%EC%9D%BC-%ED%88%B4-pycharm-%ED%99%98%EA%B2%BD-flake8-black-4adba134696a)
-
 ## pre-commit을 이용한 commit check & ci improvement.
 
-pre-commit을 install하게 되면 ./git/hook/pre-commit폴더가 생성되고 이를 바탕으로 git commit시 .pre-commit-config.yaml 에 정의된 모듈을 실행하게 된다.
+pre-commit을 install하게 되면 ./git/hook/pre-commit폴더가 생성되고 이를 바탕으로 git commit시 .pre-commit-config.yaml 에 정의된 모듈을 실행하게 됩니다.
 
-flake8의 경우 .flake8 파일을 통하여 configuration할 수 있는데, 무시해도 되는 pep8요소라든지, 어떤  report  만 받는 다는지 식의 정의가 가능하다.
 
 flake8 pre-commit : [https://flake8.pycqa.org/en/latest/user/using-hooks.html](https://flake8.pycqa.org/en/latest/user/using-hooks.html)
 
 ```yaml
 repos:
-    - repo: https://github.com/ambv/black
-     rev: stable
-     hooks:
-        - id: black
-          language_version: python3.9
+  - repo: https://github.com/ambv/black
+    rev: 21.7b0
+    hooks:
+      - id: black
+        language_version: python3.9
   - repo: https://github.com/pycqa/flake8
-    rev: "" # pick a git hash / tag to point to
+    rev: 3.9.2
     hooks:
       - id: flake8
 ```
@@ -114,7 +113,7 @@ Configuration for flake8
 
 ## Error and violation code
 
-아래 링크는  PEP8에 정의된  ERROR 와 Violation code에 대한 설명이다.
+아래 링크는  PEP8에 정의된  ERROR 와 Violation code에 대한 설명입니다. 위 ignore항목에서 필요에 따라 넣어주면, 해당 항목은 체크하지 않습니다.
 
 [https://flake8.pycqa.org/en/latest/user/error-codes.html](https://flake8.pycqa.org/en/latest/user/error-codes.html)
 
