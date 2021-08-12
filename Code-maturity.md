@@ -2,7 +2,7 @@
 그 중에서 여기서 다뤄볼 내용은 코드에 대한 것으로 어떻게 코드의 성숙도를 올리고, 유지보수와 디버깅이 쉬워질 수 있는지에 대해 이야기 하려 합니다.
 코드에 대한 분석은 정적 분석과 동적 분석으로 나눌 수 있으며, 정적 분석으로 formatter와 linter를, 동적 분석으로 code coverage에 대해 다루도록 하겠습니다.
 
-**formatter and linter**
+## formatter and linter
 
 여러 사람이 협업하여 프로젝트를 진행하는 경우 코드스타일에 대한 정의가 없다면 개인 마다 다른 형식으로 개발될 가능성이 큽니다.
 누군가는 if 다음 {} 의 위치를 바로 쓰는 것을 선호하고 어떤 사람은 다음 라인에 위치하는 것을 선호 합니다. 함수 정의 한 다음
@@ -68,17 +68,16 @@ linter와 formatter의 종류는 매우 다양해서 개발그룹에서 선택�
 
 **여기에서는 다양하게 linter를 적용할 수 있는 flake8과 우리의 configuration이 추가적으로 들어가지 않아도 되는 black을 사용해 보도록 하겠습니다.**
 
-## IDE에서  lint 적용하기
+### IDE에서  lint 적용하기
 
 vscode  [https://code.visualstudio.com/docs/python/linting](https://code.visualstudio.com/docs/python/linting)
 
 - command palette 에서 `python: select lint`를 입력하여 flake8 선택
 - command palette 에서 `python: run linting`을 통하여 lint 활성화
 
-## pre-commit을 이용한 commit check & ci improvement.
+### pre-commit을 이용한 commit check & ci improvement.
 
 pre-commit을 install하게 되면 ./git/hook/pre-commit폴더가 생성되고 이를 바탕으로 git commit시 .pre-commit-config.yaml 에 정의된 모듈을 실행하게 됩니다.
-
 
 flake8 pre-commit : [https://flake8.pycqa.org/en/latest/user/using-hooks.html](https://flake8.pycqa.org/en/latest/user/using-hooks.html)
 
@@ -111,10 +110,36 @@ Configuration for flake8
 ****
 ```
 
-## Error and violation code
+ pre-commit을 수행하면 아래와 같이 되고, git commit 커맨드를 사용해도 동일한 절차를 거칩니다.
+```
+pre-commit run --all-files
+black....................................................................Passed
+flake8...................................................................Passed
+```
+### Error and violation code
 
 아래 링크는  PEP8에 정의된  ERROR 와 Violation code에 대한 설명입니다. 위 ignore항목에서 필요에 따라 넣어주면, 해당 항목은 체크하지 않습니다.
 
 [https://flake8.pycqa.org/en/latest/user/error-codes.html](https://flake8.pycqa.org/en/latest/user/error-codes.html)
 
 [https://pep8.readthedocs.io/en/latest/intro.html](https://pep8.readthedocs.io/en/latest/intro.html)
+
+## Code coverage
+TDD에 있어서 
+
+설치
+`pip install coverage`
+run
+`coverage run --omit "venv/*" test_file_path`
+report
+`coverage report`
+
+```
+coverage reportName                     Stmts   Miss  Cover
+--------------------------------------------
+app/main.py                  8      1    88%
+app/routers/query.py         5      1    80%
+test/test_endpoints.py      15      6    60%
+--------------------------------------------
+TOTAL                       28      8    71%
+```
