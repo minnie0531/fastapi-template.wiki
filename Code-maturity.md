@@ -2,7 +2,7 @@
 그 중에서 여기서 다뤄볼 내용은 코드에 대한 것으로 어떻게 코드의 성숙도를 올리고, 유지보수와 디버깅이 쉬워질 수 있는지에 대해 이야기 하려 합니다.
 코드에 대한 분석은 정적 분석과 동적 분석으로 나눌 수 있으며, 정적 분석으로 formatter와 linter를, 동적 분석으로 code coverage에 대해 다루도록 하겠습니다.
 
-## formatter and linter
+# formatter and linter
 
 여러 사람이 협업하여 프로젝트를 진행하는 경우 코드스타일에 대한 정의가 없다면 개인 마다 다른 형식으로 개발될 가능성이 큽니다.
 누군가는 if 다음 {} 의 위치를 바로 쓰는 것을 선호하고 어떤 사람은 다음 라인에 위치하는 것을 선호 합니다. 함수 정의 한 다음
@@ -29,11 +29,8 @@ Imports should be grouped in the following order:
 
 ```
 
-# PEP8 적용하기
+### Formatter와 linter 의 종류
 linter와 formatter의 종류는 매우 다양해서 개발그룹에서 선택적으로 적용 가능 합니다.
-
-먼저 linter와 formatter의 종류에 대해 살펴 보도록 하겠습니다.
-
 
 * pycodestyle
 
@@ -103,12 +100,12 @@ Configuration for flake8
     max-complexity = 18
     select = B,C,E,F,W,T4,B9
 # select
-# C90 : All C90 class violations are reported when the user specifies **[flake8 --max-complexity](https://flake8.pycqa.org/en/latest/user/options.html#cmdoption-flake8-max-complexity)
+# C90 : All C90 class violations are reported when the user specifies  
 # E :** ll E class violations are “errors” reported by pycodestyle
 # F : All F class violations are reported by pyflakes
 # W : All W class violations are “warnings” reported by pycodestyle
-****
 ```
+[flake8 --max-complexity](https://flake8.pycqa.org/en/latest/user/options.html#cmdoption-flake8-max-complexity) 
 
  pre-commit을 수행하면 아래와 같이 되고, git commit 커맨드를 사용해도 동일한 절차를 거칩니다.
 ```
@@ -124,7 +121,7 @@ flake8...................................................................Passed
 
 [https://pep8.readthedocs.io/en/latest/intro.html](https://pep8.readthedocs.io/en/latest/intro.html)
 
-## Code coverage
+# Code coverage
 코드의 Quality를 높이는 방법중 하나는 테스트의 작성입니다. Code coverage는 얼마나 테스트가 잘되어 있는지를 알아 보는 지표로,
 coverage가 높을 수록 프로그램이 동작할 때 오류를 줄일 수 있습니다. 시스템이 복잡할 수록, 많은 개발자가 개발에 참여할 수록 
 테스트와 테스트 coverage check는 개발에 반드시 필요한 요소 입니다.
