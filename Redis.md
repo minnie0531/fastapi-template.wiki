@@ -1,35 +1,39 @@
 # (under constuction)
 ### Redis란?
 
-Redis는 Remote의 in-memory data sotre 이다.
-
-key-value기반의 noSQL이며, DB cache, Publish/Subscribe messaging system 의 목적으로 많이 사용된다.
-
-In-memory여서 사용되는 예는 매우 많은데 랭킹, 세션 스토어, 스트리밍, Machine Learning 등 다양한 곳에 사용된다.
+Redis는 Remote의 in-memory data sotre 이다.<br/>
+key-value기반의 noSQL이며, DB cache, Publish/Subscribe messaging system 의 목적으로 많이 사용된다.<br/>
+In-memory여서 사용되는 예는 매우 많은데 랭킹, 세션 스토어, 스트리밍, Machine Learning 등 다양한 곳에 사용된다.<br/>
 
 ### Data type
-redis 는 key-value 형태의 데이터를 저장소이지만 비단 string뿐 아니라 다양한 데이터를 사용할 수 있다.
-
-문자열(string)
-
-해시(hashes)
-
-리스트(list)
-
-집합(sets)
-
-정렬된 집합(sorted sets)
-
-비트맵(bitmap)
-
-하이퍼로그 로그(hyperloglog)
-
-지리공간 인덱스(geospatial indexes)
-
-스트림(streams)
+redis 는 key-value 형태의 데이터를 저장소이지만 비단 string뿐 아니라 다양한 데이터를 사용할 수 있다.<br/>
+문자열(string)<br/>
+해시(hashes)<br/>
+리스트(list)<br/>
+집합(sets)<br/>
+정렬된 집합(sorted sets)<br/>
+비트맵(bitmap)<br/>
+하이퍼로그 로그(hyperloglog)<br/>
+지리공간 인덱스(geospatial indexes)<br/>
+스트림(streams)<br/>
 
 ### Commands
-redis에서는 각 data type에 맞는 command를 이용하여 데이터를 저장하거나 갖고 온다.
+redis에서는 각 data type에 맞는 command를 이용하여 데이터를 저장하거나 갖고 온다.<br/>
+
+String을 예를 들면 다음과 같은 커맨드를 사용하여 데이터를 저장, 가공, 추출 한다.<br/>
+ex) APPEND, GET, INCR, MGET, MSET, SET etc..<br/>
+그 외 내용에 대해서는 아래 페이지와 오른쪽의 연관 command를 확인 하면 된다.<br/>
+https://redis.io/commands/get<br/>
+
+Hashmap의 경우는 다음과 같다.<br/>
+
+HDEL, HEXISTS, HGET, HGETALL, HINCRBY, HINCRBYFLOAT, HKEYS, HLEN, HMGET, HMSET, HRANDFIELD, HSCAN, HSET, HSETNX, HSTRLEN, HVALS<br/>
+자세한 내용은 아래 페이지와 연관 command를 확인 하면 된다.<br/>
+https://redis.io/commands/hset<br/>
+
+전체 command관련 해서는 아래 페이지를 참조 하면 된다.<br/>
+https://redis.io/commands
+
 
 ### Temporary store
 
