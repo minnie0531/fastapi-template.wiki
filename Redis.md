@@ -28,6 +28,8 @@ redis 는 key-value 형태의 데이터를 저장소이지만 비단 string뿐 �
 
 스트림(streams)
 
+### Commands
+redis에서는 각 data type에 맞는 command를 이용하여 데이터를 저장하거나 갖고 온다.
 
 ### Temporary store
 
