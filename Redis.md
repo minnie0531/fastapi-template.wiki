@@ -1,3 +1,4 @@
+# (under constuction)
 ### Redis란?
 
 Redis는 Remote의 in-memory data sotre 이다.
