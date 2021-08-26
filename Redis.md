@@ -36,7 +36,8 @@ https://redis.io/commands
 
 
 ### Temporary store
-
+아래 예제는 temporary data store로 데이터 저장 시 expire time을 설정하여 레디스에 저장하여 가져올 수 있도록 하는 방법이다. 데이터프레임을 pickle 을 이용하여 serialization한 다음 이를 저장한다.
+Deserialization을 할 때도 puckle을 이용하여 load한다.
 ```
 import redis
 import pandas as pd
