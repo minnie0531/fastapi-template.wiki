@@ -13,7 +13,7 @@
 2. 폴더를 만들고 그 안에 필요로 하는 로직을 구현함.
 3. 폴더의 상위 레벨에서 setup.py 작성
 
-    ```python
+```python
 from setuptools import setup, find_packages
 
 setup(name='aaa_custom', # 패키지 명
@@ -28,7 +28,8 @@ python_requires='>=3',
 install_requires=['redis','pickle','os'], # 패키지 사용을 위해 필요한 추가 설치 패키지
 packages=['aaa_custom'] # 패키지가 들어있는 폴더
 )
-    ```
+
+```
 
 4. 다음 command로 build (pip install wheel 확인)
 python setup.py bdist_wheel
