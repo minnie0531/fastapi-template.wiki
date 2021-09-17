@@ -135,3 +135,36 @@ def createEngineOracle(cnn):
     dsn = cnn.dsn.replace("jdbc:oracle:thin:@", "")
     con_str = f"oracle+cx_oracle://{cnn.id}:{cnn.pwd}@{dsn}"
     return create_engine(con_str, echo=True)
+pd.read_sql_query("SELECT * FROM global_name", engine)
+
+
+
+class Redis():
+    """
+    This class is to confiugre redis infomation and provide get and set data
+    """
+    def __init__(
+        self,
+        host=os.getenv("REDIS_HOST"),
+        port=os.getenv("REDIS_PORT"),
+        pw=os.getenv("REDIS_PW"),
+    ):
+
+        if host is None:
+            host = "localhost"
+
+        if port is None:
+            port = 6379
+
+        self.update(host, port, pw)
+        self.connection = redis.StrictRedis(
+            host=self.host, port=self.port, db=0, password=self.pw
+        )
+
+    def get_connection(self):
+        return self.connection
+
+    def update(self, host, port, pw):
+        self.host = host
+        self.port = port
+        self.pw = pw
