@@ -111,3 +111,27 @@ Redis set Time:  0:00:03.986344
 Redis get Time:  0:00:01.481276
 Mysql insert Time:  0:00:49.423184
 Mysql read  Time:  0:00:24.110973
+
+
+
+
+
+class OraclInfo:
+    def __init__(
+        self,
+        id=os.getenv("MEMORY_ID"),
+        pwd=os.getenv("MEMORY_PW"),
+        dsn=os.getenv("MEMORY_DSN"),
+    ):
+        self.update(id, pwd, dsn)
+
+    def update(self, id, pwd, dsn):
+        self.id = id
+        self.pwd = pwd
+        self.dsn = dsn
+
+
+def createEngineOracle(cnn):
+    dsn = cnn.dsn.replace("jdbc:oracle:thin:@", "")
+    con_str = f"oracle+cx_oracle://{cnn.id}:{cnn.pwd}@{dsn}"
+    return create_engine(con_str, echo=True)
