@@ -89,3 +89,12 @@
     "string"
   ]
 }
+
+
+FROM python:3.8-slim
+
+ENV LD_LIBRARY_PATH /opt/oracle/instantclient_21_3
+
+ADD instantclient-basic-linux.x64-21.3.0.0.0.tar.gz /opt/oracle
+
+RUN apt-get update && apt-get install libaio1 && apt-get clean && rm -fr /var/lib/apt/lists/* /var/log/*
