@@ -29,3 +29,16 @@ pytest를 이용하여 해당 endpoint 에 대한 동작을 확인 합니다.
 iaLogic-api - logic과 서비스를 모두 포함 Data 를 가져오면 해당 데이터를 가지고 로직을 돌려서 결과를 받아냄
 
  service 의 경우  iaData-api를 이용하여 데이터를 가져와서 logic에 해당하는 함수 호출
+
+
+
+
+추가 기재
+결과에 대한 endpoint
+모듈화 테스트 gitlab link
+fastapi template이용시 장점.
+(동일한 형식의 로그 저장, 공통 formatter  linter사용, pre-commit git hook 사용으로 인한 코드 안정성 증가, api서버를 만들기 위한 기본피쳐 제공으로 start 허들이 낮음
+공통적으로 사용되는 부분에 대해서 따로 관리 가능하고 get-started  프로젝트로 사용 가능) 
+
+report 하기 위해서 sprint그리고 마지막  retrospective
+jira 확인 정리 (sprint로 정의 하는 것도 괜찮을 듯)
